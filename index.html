@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Рем ♥ Ангелина — Полгода вместе</title>
+  <meta name="theme-color" content="#0d1033">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="world-canvas" aria-label="Наша карта"></canvas>
+
+    <section id="screen-gift" class="screen screen--active" aria-label="Пролог">
+      <button id="launch" type="button"><span>♥</span> Для Ангелины <small>▶ НАЖМИ СО ЗВУКОМ</small></button>
+      <div id="words" hidden></div>
+      <div id="studio" hidden><canvas id="room" width="300" height="246"></canvas>
+        <div id="terminal"><b>REM / 19.07</b><div id="logs"></div></div>
+      </div>
+      <button id="continue" class="px-btn px-btn--yellow" hidden>Всё равно продолжить ♥</button>
+      <button id="skip" hidden>Пропустить ▶</button>
+    </section>
+    <!-- SCREEN 2: TITLE SCREEN -->
+    <section id="screen-title" class="screen" aria-label="Главный экран">
+      <div class="title-overlay">
+        <h1 class="title-names" id="title-names">
+          <span class="name-left" id="title-name-1">РЕМ</span>
+          <span class="name-heart">♥</span>
+          <span class="name-right" id="title-name-2">АНГЕЛИНА</span>
+        </h1>
+        <p class="title-subtitle" id="title-subtitle">ПОЛГОДА ВМЕСТЕ • С 19 ИЮЛЯ</p>
+        <div class="title-actions">
+          <button id="btn-start" class="px-btn px-btn--yellow px-btn--lg" type="button">
+            ▶ НАЧАТЬ
+          </button>
+          <button id="btn-sound-title" class="px-btn px-btn--dark px-btn--sm" type="button" aria-label="Звук">
+            🔊 ЗВУК: ВКЛ
+          </button>
+        </div>
+        <p class="title-meta" id="title-meta">загружено 48 воспоминаний • 6 глав</p>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: MAP HUD -->
+    <section id="screen-map" class="screen screen--passthrough" aria-label="Карта путешествия">
+      <aside class="hud-progress" id="hud-progress">
+        <button class="hud-progress__header" id="hud-progress-toggle" type="button">
+          <span id="hud-couple-label">Рем • Ангелина</span>
+          <span class="hud-progress__chevron">▾</span>
+        </button>
+        <div class="hud-progress__body" id="hud-progress-body">
+          <div class="hud-progress__count">
+            ГЛАВЫ <span id="hud-chapters-count">0/6</span>
+          </div>
+          <div class="hud-months-grid" id="hud-months-grid"></div><button class="hud-month-chip" id="extra">♥ АЛЬБОМ</button>
+        </div>
+      </aside>
+
+      <div class="hud-controls">
+        <div class="mini-player" id="mini-player">
+          <button class="mini-player__btn" id="btn-music-toggle" type="button" title="Музыка">▶</button>
+          <span class="mini-player__title" id="mini-player-title">19 июля</span>
+          <button class="mini-player__btn" id="btn-music-next" type="button" title="Следующий трек">⏭</button>
+        </div>
+        <button id="btn-sound-map" class="px-btn px-btn--dark px-btn--icon" type="button" title="Звук">🔊</button>
+        <button id="btn-overview" class="px-btn px-btn--dark px-btn--sm" type="button" title="Все главы">🗺 КАРТА</button>
+      </div>
+
+      <div class="chapter-banner" id="chapter-banner" aria-live="polite">
+        <div class="chapter-banner__num" id="chapter-banner-num">ГЛАВА 1</div>
+        <div class="chapter-banner__month" id="chapter-banner-month">ГЛАВА 1</div>
+        <div class="chapter-banner__sub" id="chapter-banner-sub"></div>
+      </div>
+
+      <div class="hud-bottom" id="hud-bottom">
+        <button id="btn-prev-stop" class="px-btn px-btn--dark px-btn--icon" type="button" hidden title="Назад" aria-label="Предыдущая глава">◀</button>
+        <button id="btn-open-chest" class="px-btn px-btn--mint hud-bottom__main" type="button" hidden>📸 ОТКРЫТЬ</button>
+        <button id="btn-next-stop" class="px-btn px-btn--yellow hud-bottom__next" type="button">▶ В ПУТЬ: ГЛАВА 1</button>
+      </div>
+    </section>
+
+    <canvas id="transition-canvas" class="transition-canvas" aria-hidden="true" hidden></canvas>
+
+    <!-- MODAL: MONTH MEMORY DECK -->
+    <div id="modal-deck" class="modal" role="dialog" aria-modal="true" aria-labelledby="deck-month-title" hidden>
+      <div class="modal__backdrop" data-close-modal="deck"></div>
+      <div class="deck-shell">
+        <div class="deck-header">
+          <div>
+            <div class="deck-title-row">
+              <h2 id="deck-month-title">ГЛАВА 1</h2>
+              <span class="deck-year" id="deck-year"></span>
+            </div>
+            <p class="deck-note" id="deck-note"></p>
+          </div>
+          <div class="deck-header-actions">
+            <span id="frame-stamp"></span>
+            <button class="px-btn px-btn--dark px-btn--icon" type="button" data-close-modal="deck" aria-label="Закрыть">✕</button>
+          </div>
+        </div>
+
+        <div class="voice-bar" id="deck-voice-bar" hidden>
+          <button class="voice-bar__play" id="deck-voice-play" type="button" aria-label="Воспроизвести голосовое">▶</button>
+          <div class="voice-bar__label">ГОЛОСОВОЕ</div>
+          <div class="voice-bar__wave" id="deck-voice-wave"></div>
+          <div class="voice-bar__time" id="deck-voice-time">0:15</div>
+        </div>
+
+        <div class="deck-stage" id="deck-stage">
+          <div class="deck-stack-bg deck-stack-bg--2" aria-hidden="true"></div>
+          <div class="deck-stack-bg deck-stack-bg--1" aria-hidden="true"></div>
+          <div class="polaroid-card" id="polaroid-card">
+            <div class="polaroid-tape" aria-hidden="true"></div>
+            <div class="polaroid-media" id="polaroid-media"></div>
+            <div class="polaroid-text">
+              <p class="polaroid-caption" id="polaroid-caption"></p>
+              <div class="polaroid-meta">
+                <button class="polaroid-date" id="polaroid-date"></button>
+                <div class="polaroid-meta-right">
+                  <span class="polaroid-counter" id="polaroid-counter">1 / 1</span>
+                  <button class="polaroid-heart-btn" id="btn-polaroid-heart" type="button" aria-label="Нравится">
+                    <span class="polaroid-heart-icon" id="polaroid-heart-icon">🤍</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-dots" id="deck-dots"></div>
+        <div class="deck-footer">
+          <button class="px-btn px-btn--dark px-btn--sm" id="btn-deck-prev" type="button">◀ ПРЕД.</button>
+          <button class="px-btn px-btn--yellow" id="btn-deck-next" type="button">ДАЛЬШЕ ▶</button>
+          <button class="px-btn px-btn--mint px-btn--sm" id="btn-deck-to-map" type="button">НА КАРТУ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: SECRET VIP COUPON -->
+    <div id="modal-coupon" class="modal" role="dialog" aria-modal="true" aria-labelledby="coupon-title" hidden>
+      <div class="modal__backdrop" data-close-modal="coupon"></div>
+      <div class="coupon-card">
+        <div class="coupon-card__badge" id="coupon-badge">СЕКРЕТНАЯ ПАСХАЛКА 🎟️</div>
+        <h2 class="coupon-card__title" id="coupon-title">ТЫ НАШЛА ТАЙНЫЙ КУПОН!</h2>
+        <div class="coupon-ticket" id="coupon-ticket">
+          <div class="coupon-ticket__headline" id="coupon-headline">Вечер и желание на твой выбор ❤️✨</div>
+          <p class="coupon-ticket__body" id="coupon-body"></p>
+          <div class="coupon-ticket__code" id="coupon-code">19.07</div>
+          <canvas id="coupon-scratch-canvas" class="coupon-scratch-canvas" width="360" height="200" aria-label="Защитный стираемый слой"></canvas>
+        </div>
+        <button class="px-btn px-btn--yellow" type="button" data-close-modal="coupon">❤️ ЗАБРАТЬ КУПОН</button>
+      </div>
+    </div>
+
+    <!-- MODAL: FINALE LOCKED -->
+    <div id="modal-lock" class="modal" role="dialog" aria-modal="true" aria-labelledby="lock-title" hidden>
+      <div class="modal__backdrop" data-close-modal="lock"></div>
+      <div class="lock-dialog">
+        <h2 id="lock-title" class="lock-dialog__title">ЕЩЁ НЕ ВРЕМЯ...</h2>
+        <p class="lock-dialog__desc">
+          Подарок для Ангелины
+        </p>
+        <div class="lock-countdown" id="lock-countdown">00 ДН 00:00:00</div>
+        <div class="lock-dialog__actions">
+          <button class="px-btn px-btn--yellow" type="button" data-close-modal="lock">ПОНЯТНО</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: FINALE SEQUENCE -->
+    <section id="screen-finale" class="screen" aria-label="Финал">
+      <canvas id="fireworks-canvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+
+      <div class="finale-stage" id="finale-flyover" hidden>
+        <div class="flyover-title" id="flyover-title">Наши полгода</div>
+        <div class="flyover-polaroid" id="flyover-polaroid" hidden></div>
+        <button class="px-btn px-btn--dark px-btn--sm finale-next-btn" id="btn-flyover-next" type="button">ДАЛЬШЕ ▶</button>
+      </div>
+
+      <div class="finale-stage finale-stage--dark" id="finale-heart" hidden>
+        <div class="heart-container" id="heart-container"></div>
+        <div class="finale-bottom-bar">
+          <button class="px-btn px-btn--mint px-btn--sm" id="btn-share-story" type="button">📸 ОТКРЫТКА В STORIES</button>
+          <button class="px-btn px-btn--dark px-btn--sm" id="btn-heart-next" type="button">ДАЛЬШЕ ▶</button>
+        </div>
+      </div>
+
+      <div class="finale-stage finale-stage--dark" id="finale-stats" hidden>
+        <div class="stats-grid" id="stats-grid"></div>
+        <button class="px-btn px-btn--dark px-btn--sm finale-next-btn" id="btn-stats-next" type="button">ЦВЕТЫ ДЛЯ ТЕБЯ ♥</button>
+      </div>
+
+      <div class="finale-stage finale-stage--dark" id="finale-letter" hidden>
+        <div class="letter-paper">
+          <h2 class="letter-paper__title" id="letter-title">Ангелина, ❤️</h2>
+          <div class="voice-bar voice-bar--letter" id="letter-voice-bar" hidden>
+            <button class="voice-bar__play" id="letter-voice-play" type="button" aria-label="Голосовое к письму">▶</button>
+            <div class="voice-bar__label">ГОЛОСОВОЕ</div>
+            <div class="voice-bar__wave" id="letter-voice-wave"></div>
+            <div class="voice-bar__time" id="letter-voice-time">0:35</div>
+          </div>
+          <div class="letter-paper__lines">
+            <p class="letter-paper__text" id="letter-text"></p>
+          </div>
+        </div>
+        <button class="px-btn px-btn--dark px-btn--sm finale-next-btn" id="btn-letter-next" type="button">СООБЩЕНИЕ ♥</button>
+      </div>
+
+      <div class="finale-stage finale-stage--dark" id="finale-capsule" hidden>
+        <div class="capsule-card">
+          <div class="capsule-card__badge">КАПСУЛА ВРЕМЕНИ ⏳</div>
+          <h2 class="capsule-card__title" id="capsule-title">Капсула времени на 19 июля 💌</h2>
+          <p class="capsule-card__sub" id="capsule-subtitle">Загадай желание для нас двоих или напиши ответ на письмо ✨</p>
+          <div class="capsule-chips" id="capsule-chips"></div>
+          <textarea class="capsule-input" id="capsule-input" rows="3" maxlength="220" placeholder="Напиши здесь своё желание или ответ…"></textarea>
+          <div class="capsule-actions">
+            <button class="px-btn px-btn--yellow px-btn--sm" id="btn-capsule-save" type="button">💾 СОХРАНИТЬ БИЛЕТ</button>
+            <button class="px-btn px-btn--mint px-btn--sm" id="btn-capsule-tg" type="button">✈️ СКОПИРОВАТЬ</button>
+          </div>
+        </div>
+        <button class="px-btn px-btn--dark px-btn--sm finale-next-btn" id="btn-capsule-next" type="button">ДАЛЬШЕ ▶</button>
+      </div>
+
+      <div class="finale-stage finale-stage--dark" id="finale-credits" hidden>
+        <div class="credits-box" id="credits-box"></div>
+        <div class="credits-actions">
+          <button class="px-btn px-btn--mint px-btn--sm" id="btn-share-story-credits" type="button">📸 ОТКРЫТКА В STORIES</button>
+          <button class="px-btn px-btn--dark px-btn--sm" id="btn-replay" type="button">↺ НА КАРТУ</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="popup"></dialog>
+  <script src="game.js"></script>
+</body>
+</html>
