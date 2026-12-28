@@ -1,7 +1,7 @@
 (()=>{const file=x=>x;
 // Custom sprites. The origin is at the waist, with feet at +13.
 function paintPerson(c,x,y,o,t,name,cold=false){
- const girl=o.isGirl,kiss=o.isKissing,side=kiss||o.profile
+ const girl=o.isGirl,kiss=o.isKissing,side=!!o.profile
  const ink='#211824', hair=girl?'#68392d':'#674437',hi=girl?'#99543c':'#9e6a47',lo=girl?'#44252a':'#432931',skin=girl?'#ffdac3':'#f4bd94',shade=girl?'#ebaa96':'#d18b6e',lip=girl?'#cf5e72':'#9d524c',shirt=cold?'#272331':girl?'#bb9481':'#262336',light=cold?'#454151':girl?'#e1bba2':'#423c50'
  const r=(a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(a),Math.round(b),w,h)}
  c.save();c.translate(x,y)
@@ -27,7 +27,7 @@ function paintPerson(c,x,y,o,t,name,cold=false){
   r(a,-15+dy,6,14,ink);r(a+1,-14+dy,4,cold?10:6,shirt);r(a+1,-14+dy,3,2,light)
   r(a+1,(cold?-5:-9)+dy,4,cold?3:7,skin);r(a+1,-3+dy,4,1,shade)
  }
- if(kiss){r(5,-13,9,5,shirt);r(12,-14,4,4,skin)}
+ if(kiss){r(girl?-11:7,-13,5,4,skin)}
  // Face
  c.save();if(!girl&&!side)c.translate(0,-2)
  r(-9,-36,19,16,ink);r(-7,-22,15,5,ink);r(-5,-19,11,3,ink)
@@ -1145,7 +1145,7 @@ class PixelWorld {
     this._stepTimer = 0;
     this.eggCounters = { cat: 0, campfire: 0, snowman: 0 };
     this.kissTimer = 0;
-    this.kissDuration = 4.6;
+    this.kissDuration = 2.0;
     this.kissHearts = [];
     this._kissDoneCb = null;
 
@@ -2014,20 +2014,20 @@ class PixelWorld {
       if (this.footsteps[i].life <= 0) this.footsteps.splice(i, 1);
     }
 
-    // Update 03.04 romantic kiss scene
+    // Update light & cute kiss moment
     if (this.kissTimer > 0) {
       this.kissTimer = Math.max(0, this.kissTimer - dt);
       const elapsed = this.kissDuration - this.kissTimer;
-      if (elapsed > 0.65 && elapsed < 3.6 && Math.random() < dt * 5) {
+      if (elapsed > 0.3 && elapsed < 1.55 && Math.random() < dt * 9) {
         this.kissHearts.push({
-          x: this.playerX + (Math.random() - 0.5) * 34,
-          y: this.playerY - 34 + (Math.random() - 0.5) * 10,
-          vx: (Math.random() - 0.5) * 18,
-          vy: -(24 + Math.random() * 28),
-          life: 1.5,
-          maxLife: 1.5,
-          color: Math.random() > 0.35 ? '#ff5d8f' : '#ffd166',
-          scale: Math.random() > 0.5 ? 1.2 : 0.85,
+          x: this.playerX + (Math.random() - 0.5) * 28,
+          y: this.playerY - 38 + (Math.random() - 0.5) * 8,
+          vx: (Math.random() - 0.5) * 22,
+          vy: -(28 + Math.random() * 26),
+          life: 1.05,
+          maxLife: 1.05,
+          color: Math.random() > 0.35 ? '#ff6b9d' : '#ffd166',
+          scale: Math.random() > 0.5 ? 1.05 : 0.78,
         });
       }
       if (this.kissTimer === 0 && this._kissDoneCb) {
@@ -2177,20 +2177,20 @@ class PixelWorld {
     const ctx = this.ctx;
     const w = this.viewW;
     const h = this.viewH;
-    // Gentle romantic zoom-in during the 03.04 kiss scene
+    // Light playful zoom-in during the kiss moment
     let kissFactor = 0;
     if (this.kissTimer > 0) {
       const elapsed = this.kissDuration - this.kissTimer;
-      if (elapsed < 0.7) kissFactor = elapsed / 0.7;
-      else if (elapsed < 3.7) kissFactor = 1;
-      else kissFactor = Math.max(0, (this.kissDuration - elapsed) / 0.9);
+      if (elapsed < 0.35) kissFactor = elapsed / 0.35;
+      else if (elapsed < 1.5) kissFactor = 1;
+      else kissFactor = Math.max(0, (this.kissDuration - elapsed) / 0.5);
     }
     let portalZoom = 0;
     if (this.portalState) {
       const p = Math.min(1, this.portalState.t / this.portalState.duration);
       portalZoom = this.portalState.mode === 'dive' ? p * 0.24 : (1 - p) * 0.22;
     }
-    const z = this.mode === 'flyover' ? this.flyoverZoom : this.zoom * (1 + kissFactor * Math.min(2.7,w/155,h/190) + portalZoom);
+    const z = this.mode === 'flyover' ? this.flyoverZoom : this.zoom * (1 + kissFactor * 0.18 + portalZoom);
 
     const stopFloat = Math.max(0, Math.min(this.stops.length - 1, (this.cameraX - this.startX) / this.stopSpacing));
     const idxA = Math.floor(stopFloat);
@@ -2338,22 +2338,23 @@ class PixelWorld {
 
     ctx.restore();
 
-    // Romantic rose-gold twilight spotlight during 03.04 kiss scene
+    // Soft airy pastel glow during the quick kiss moment
     if (kissFactor > 0.01) {
-      const spot = ctx.createRadialGradient(w / 2, h / 2, 45, w / 2, h / 2, Math.max(w, h) * 0.62);
-      spot.addColorStop(0, `rgba(255, 130, 165, ${0.14 * kissFactor})`);
-      spot.addColorStop(1, `rgba(18, 8, 28, ${0.58 * kissFactor})`);
+      const spot = ctx.createRadialGradient(w / 2, h / 2, 60, w / 2, h / 2, Math.max(w, h) * 0.65);
+      spot.addColorStop(0, `rgba(255, 165, 195, ${0.14 * kissFactor})`);
+      spot.addColorStop(1, `rgba(28, 14, 38, ${0.22 * kissFactor})`);
       ctx.fillStyle = spot;
       ctx.fillRect(0, 0, w, h);
 
       ctx.save();
       ctx.globalAlpha = kissFactor;
-      ctx.font = '700 30px "Caveat", cursive';
+      const floatY = h * 0.25 - (1 - kissFactor) * 10;
+      ctx.font = '700 32px "Caveat", cursive';
       ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(0,0,0,0.7)';
-      ctx.fillText('19 июля ♥', w / 2 + 2, h * 0.24 + 2);
-      ctx.fillStyle = '#ffe6ee';
-      ctx.fillText('19 июля ♥', w / 2, h * 0.24);
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.fillText('19 июля ♥', w / 2 + 1.5, floatY + 1.5);
+      ctx.fillStyle = '#fff0f5';
+      ctx.fillText('19 июля ♥', w / 2, floatY);
       ctx.restore();
     }
 
@@ -3538,13 +3539,13 @@ class PixelWorld {
       isHappy = p < 0.85;
     }
 
-    // During romantic kiss scene, partners step close together and kiss!
+    // Quick cute chibi lean-in kiss!
     let kissBlend = 0;
     if (this.kissTimer > 0) {
       const elapsed = this.kissDuration - this.kissTimer;
-      if (elapsed < 0.7) kissBlend = elapsed / 0.7;
-      else if (elapsed < 3.6) kissBlend = 1;
-      else kissBlend = Math.max(0, (this.kissDuration - elapsed) / 1.0);
+      if (elapsed < 0.35) kissBlend = elapsed / 0.35;
+      else if (elapsed < 1.5) kissBlend = 1;
+      else kissBlend = Math.max(0, (this.kissDuration - elapsed) / 0.5);
     }
 
     // Portal jump when entering/exiting a month
@@ -3560,8 +3561,9 @@ class PixelWorld {
       }
     }
 
-    const sep = lerp(16, 11, kissBlend);
-    const isKissing = kissBlend > 0.65;
+    const sep = lerp(16, 10.5, kissBlend);
+    const isKissing = kissBlend > 0.55;
+    const kissHop = isKissing ? -Math.abs(Math.sin(this._time * 8)) * 2.5 : 0;
 
     // When walking along bends in the road, follow the actual road polyline!
     let p1x = x - sep;
@@ -3603,12 +3605,12 @@ class PixelWorld {
     const p1Opts = {
       step,
       isKissing,
-      isHappy,
-      isBlinking: blink1,
+      isHappy: isHappy || isKissing,
+      isBlinking: blink1 || isKissing,
       isMoving,
       isRunning,
-      dir,
-      tilt,
+      dir: isKissing ? 1 : dir,
+      tilt: isKissing ? 0.11 * kissBlend : tilt,
       isGirl: false,
       scarfColor: p1Cfg.scarfColor || '#d9485f',
       scarfHighlight: p1Cfg.scarfHighlight || '#ff7b89',
@@ -3616,12 +3618,12 @@ class PixelWorld {
     const p2Opts = {
       step: -step,
       isKissing,
-      isHappy,
-      isBlinking: blink2,
+      isHappy: isHappy || isKissing,
+      isBlinking: blink2 || isKissing,
       isMoving,
       isRunning,
-      dir,
-      tilt,
+      dir: isKissing ? -1 : dir,
+      tilt: isKissing ? -0.11 * kissBlend : tilt,
       isGirl: true,
       scarfColor: p2Cfg.scarfColor || '#f7a8b8',
       scarfHighlight: p2Cfg.scarfHighlight || '#ffd6e0',
@@ -3655,7 +3657,7 @@ class PixelWorld {
     }
 
     // Draw back-to-front by Y so depth is always natural on diagonal roads
-    if (isKissing) {p1y=y;p2y=y}
+    if (isKissing) {p1y=y+kissHop;p2y=y+kissHop}
     if (p1y <= p2y) {
       this._drawCharacter(ctx, p1x, p1y, this.config.couple.partner1, p1Opts);
       this._drawCharacter(ctx, p2x, p2y, this.config.couple.partner2, p2Opts);
