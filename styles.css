@@ -1548,6 +1548,43 @@ body {
   margin-top: 30px;
 }
 
+/* Final Big Heartfelt Message */
+.final-words-card {
+  max-width: 780px;
+  width: 100%;
+  max-height: calc(100dvh - 135px);
+  overflow-y: auto;
+  padding: 28px 26px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(18px) scale(0.97);
+}
+
+.final-words-card--in {
+  animation: final-words-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes final-words-reveal {
+  0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.final-words-text {
+  margin: 0 0 24px;
+  font-family: var(--font-hand);
+  font-size: clamp(30px, 6.2vw, 46px);
+  line-height: 1.28;
+  color: #fff6f8;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 138, 174, 0.28);
+}
+
+.final-words-text--accent {
+  margin-bottom: 0;
+  color: #ffe29a;
+  font-size: clamp(32px, 6.6vw, 50px);
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.7), 0 0 32px rgba(255, 209, 102, 0.35);
+}
+
 /* ============================================================================
    RESPONSIVE: MOBILE & TABLET
    ============================================================================ */

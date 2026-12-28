@@ -61,7 +61,7 @@
         <div class="mini-player" id="mini-player">
           <button class="mini-player__btn" id="btn-music-toggle" type="button" title="Музыка">▶</button>
           <span class="mini-player__title" id="mini-player-title">19 июля</span>
-          <button class="mini-player__btn" id="btn-music-next" type="button" title="Следующий трек">⏭</button>
+          <button class="mini-player__btn" id="btn-music-next" type="button" title="Следующий трек" hidden>⏭</button>
         </div>
         <button id="btn-sound-map" class="px-btn px-btn--dark px-btn--icon" type="button" title="Звук">🔊</button>
         <button id="btn-overview" class="px-btn px-btn--dark px-btn--sm" type="button" title="Все главы">🗺 КАРТА</button>
@@ -181,7 +181,6 @@
       <div class="finale-stage finale-stage--dark" id="finale-heart" hidden>
         <div class="heart-container" id="heart-container"></div>
         <div class="finale-bottom-bar">
-          <button class="px-btn px-btn--mint px-btn--sm" id="btn-share-story" type="button">📸 ОТКРЫТКА В STORIES</button>
           <button class="px-btn px-btn--dark px-btn--sm" id="btn-heart-next" type="button">ДАЛЬШЕ ▶</button>
         </div>
       </div>
@@ -212,25 +211,19 @@
         <button class="px-btn px-btn--dark px-btn--sm finale-next-btn" id="btn-letter-next" type="button">СООБЩЕНИЕ ♥</button>
       </div>
 
-      <div class="finale-stage finale-stage--dark" id="finale-capsule" hidden>
-        <div class="capsule-card">
-          <div class="capsule-card__badge">КАПСУЛА ВРЕМЕНИ ⏳</div>
-          <h2 class="capsule-card__title" id="capsule-title">Капсула времени на 19 июля 💌</h2>
-          <p class="capsule-card__sub" id="capsule-subtitle">Загадай желание для нас двоих или напиши ответ на письмо ✨</p>
-          <div class="capsule-chips" id="capsule-chips"></div>
-          <textarea class="capsule-input" id="capsule-input" rows="3" maxlength="220" placeholder="Напиши здесь своё желание или ответ…"></textarea>
-          <div class="capsule-actions">
-            <button class="px-btn px-btn--yellow px-btn--sm" id="btn-capsule-save" type="button">💾 СОХРАНИТЬ БИЛЕТ</button>
-            <button class="px-btn px-btn--mint px-btn--sm" id="btn-capsule-tg" type="button">✈️ СКОПИРОВАТЬ</button>
-          </div>
-        </div>
-        <button class="px-btn px-btn--dark px-btn--sm finale-next-btn" id="btn-capsule-next" type="button">ДАЛЬШЕ ▶</button>
-      </div>
-
       <div class="finale-stage finale-stage--dark" id="finale-credits" hidden>
         <div class="credits-box" id="credits-box"></div>
         <div class="credits-actions">
-          <button class="px-btn px-btn--mint px-btn--sm" id="btn-share-story-credits" type="button">📸 ОТКРЫТКА В STORIES</button>
+          <button class="px-btn px-btn--yellow" id="btn-credits-next" type="button">ГЛАВНОЕ ♥</button>
+        </div>
+      </div>
+
+      <div class="finale-stage finale-stage--dark" id="finale-final-words" hidden>
+        <div class="final-words-card" id="final-words-card">
+          <p class="final-words-text">За время пока мы жили в разных городах я осознал, что мне с тобой хорошо и я тебя очень люблю (может я и не говорю эту фразу 100 раз на день, но оно так и есть).</p>
+          <p class="final-words-text final-words-text--accent">Давай попробуем в новом году с чистого листа. Я очень хочу тебя видеть в роли моей любимой девушки ♥</p>
+        </div>
+        <div class="credits-actions">
           <button class="px-btn px-btn--dark px-btn--sm" id="btn-replay" type="button">↺ НА КАРТУ</button>
         </div>
       </div>

@@ -5830,12 +5830,12 @@ const finaleStages = {
   heart: document.getElementById('finale-heart'),
   stats: document.getElementById('finale-stats'),
   letter: document.getElementById('finale-letter'),
-  capsule: document.getElementById('finale-capsule'),
   credits: document.getElementById('finale-credits'),
+  finalWords: document.getElementById('finale-final-words'),
 };
 
 function showFinaleStage(stageName) {
-  Object.entries(finaleStages).forEach(([k, el]) => { el.hidden = k !== stageName; });
+  Object.entries(finaleStages).forEach(([k, el]) => { if (el) el.hidden = k !== stageName; });
 }
 
 function startFinaleSequence() {
@@ -6105,6 +6105,22 @@ document.getElementById('btn-capsule-tg')?.addEventListener('click', () => {
 document.getElementById('btn-capsule-next')?.addEventListener('click', () => {
   sound.playClick();
   startCreditsStage();
+});
+
+function startFinalWordsStage() {
+  showFinaleStage('finalWords');
+  sound.playKissChime();
+  const card = document.getElementById('final-words-card');
+  if (card) {
+    card.classList.remove('final-words-card--in');
+    void card.offsetWidth;
+    card.classList.add('final-words-card--in');
+  }
+}
+
+document.getElementById('btn-credits-next')?.addEventListener('click', () => {
+  sound.playClick();
+  startFinalWordsStage();
 });
 
 function startCreditsStage() {
@@ -6377,7 +6393,7 @@ function messageScene(end){
  }
  const start=el('button',end?'Я не против )':'С чего всё началось ▶',()=>{
   shut();sound.playHeartPop()
-  if(end)startCapsuleStage();else world.goToStop(1,true)
+  if(end)startCreditsStage();else world.goToStop(1,true)
  })
  popup.append(start)
 }
