@@ -5190,7 +5190,34 @@ const tName1 = document.getElementById('title-name-1');
 const tName2 = document.getElementById('title-name-2');
 if (tName1) tName1.textContent = GAME_CONFIG.couple.partner1.name.toUpperCase();
 if (tName2) tName2.textContent = GAME_CONFIG.couple.partner2.name.toUpperCase();
-document.getElementById('title-subtitle').textContent = GAME_CONFIG.titleSubtitle;
+const TOGETHER_START_MS = new Date('2026-07-19T00:00:00+03:00').getTime();
+function ruPlural(n, one, few, many) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+}
+function getTogetherElapsed() {
+  const diff = Math.max(0, Date.now() - TOGETHER_START_MS);
+  const totalSec = Math.floor(diff / 1000);
+  const days = Math.floor(totalSec / 86400);
+  const hours = Math.floor((totalSec % 86400) / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  return {
+    days,
+    hours,
+    mins,
+    secs,
+    daysLabel: `${ruPlural(days, 'день', 'дня', 'дней')} вместе`,
+  };
+}
+let togetherTimerInterval = null;
+
+document.getElementById('title-subtitle').textContent = (() => {
+  const t = getTogetherElapsed();
+  return `С 19 ИЮЛЯ • ${t.days} ${ruPlural(t.days, 'ДЕНЬ', 'ДНЯ', 'ДНЕЙ')} ВМЕСТЕ`;
+})();
 document.getElementById('hud-couple-label').textContent = `${GAME_CONFIG.couple.partner1.name} • ${GAME_CONFIG.couple.partner2.name}`;
 document.getElementById('title-meta').textContent = `загружено ${allMemories.length} воспоминаний • ${CHAPTERS.length} глав`;
 
@@ -5879,8 +5906,9 @@ function startStatsStage() {
   const grid = document.getElementById('stats-grid');
   grid.innerHTML = '';
 
+  const t0 = getTogetherElapsed();
   const items = [
-    { num: GAME_CONFIG.finale.stats.daysCount, label: GAME_CONFIG.finale.stats.daysTogetherLabel },
+    { num: t0.days, label: t0.daysLabel, id: 'stat-days-num' },
     { num: allMemories.length, label: 'воспоминаний' },
     { num: CHAPTERS.length, label: GAME_CONFIG.finale.stats.monthsLabel },
     { num: 1, label: GAME_CONFIG.finale.stats.storyLabel },
@@ -5889,13 +5917,27 @@ function startStatsStage() {
   items.forEach((it, idx) => {
     const div = document.createElement('div');
     div.className = 'stat-item';
-    div.innerHTML = `<div class="stat-item__num">${it.num}</div><div class="stat-item__label">${it.label}</div>`;
+    div.innerHTML = `<div class="stat-item__num"${it.id ? ` id="${it.id}"` : ''}>${it.num}</div><div class="stat-item__label">${it.label}</div>`;
     grid.appendChild(div);
     setTimeout(() => div.classList.add('stat-item--in'), 260 * idx);
   });
+
+  const clockEl = document.getElementById('together-timer-clock');
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const tickTogether = () => {
+    const t = getTogetherElapsed();
+    if (clockEl) {
+      clockEl.textContent = `${t.days} ДН • ${pad2(t.hours)} Ч • ${pad2(t.mins)} М • ${pad2(t.secs)} С`;
+    }
+    const dayNum = document.getElementById('stat-days-num');
+    if (dayNum) dayNum.textContent = String(t.days);
+  };
+  clearInterval(togetherTimerInterval);
+  tickTogether();
+  togetherTimerInterval = setInterval(tickTogether, 1000);
 }
 
-document.getElementById('btn-stats-next').addEventListener('click', () => { sound.playClick(); bouquet(); });
+document.getElementById('btn-stats-next').addEventListener('click', () => { clearInterval(togetherTimerInterval); sound.playClick(); bouquet(); });
 
 function startLetterStage() {
   showFinaleStage('letter');
@@ -6195,8 +6237,9 @@ async function downloadStoriesPostcard(btnEl) {
     ctx.fillRect(110, 1460, W - 220, 140);
     ctx.strokeRect(110, 1460, W - 220, 140);
 
+    const tNow = getTogetherElapsed();
     const stats = [
-      { n: String(GAME_CONFIG.finale.stats.daysCount), l: GAME_CONFIG.finale.stats.daysTogetherLabel },
+      { n: String(tNow.days), l: tNow.daysLabel },
       { n: String(CHAPTERS.length), l: GAME_CONFIG.finale.stats.monthsLabel },
       { n: '∞', l: 'тёплых моментов' },
     ];
