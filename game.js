@@ -4007,29 +4007,57 @@ class SoundManager {
     return this.musicPlaying;
   }
 
+  _fadeBgVolume(targetVol, durationMs = 420) {
+    if (!this.bgAudio) return;
+    if (this._fadeTimer) {
+      clearInterval(this._fadeTimer);
+      this._fadeTimer = null;
+    }
+    const audio = this.bgAudio;
+    const startVol = audio.volume;
+    const steps = 14;
+    const stepMs = Math.max(16, Math.round(durationMs / steps));
+    let step = 0;
+    this._fadeTimer = setInterval(() => {
+      step++;
+      const t = Math.min(1, step / steps);
+      audio.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * t));
+      if (t >= 1) {
+        clearInterval(this._fadeTimer);
+        this._fadeTimer = null;
+      }
+    }, stepMs);
+  }
+
   suspendForMedia() {
     if (this.musicPlaying) {
       this._suspendedByMedia = true;
-      this.musicPlaying = false;
-      if (this.bgAudio) this.bgAudio.pause();
-      if (this._synthTimer) {
-        clearInterval(this._synthTimer);
-        this._synthTimer = null;
+      if (this.bgAudio) {
+        this._fadeBgVolume(0.035, 380);
+      } else {
+        this.musicPlaying = false;
+        if (this._synthTimer) {
+          clearInterval(this._synthTimer);
+          this._synthTimer = null;
+        }
+        this._onTrackChange?.(this.getCurrentTrack(), this.musicPlaying);
       }
-      this._onTrackChange?.(this.getCurrentTrack(), this.musicPlaying);
     }
   }
 
   resumeAfterMedia() {
     if (!this._suspendedByMedia || !this.enabled) return;
     this._suspendedByMedia = false;
-    this.musicPlaying = true;
     if (this.bgAudio) {
-      this.bgAudio.play().catch(() => {});
+      if (this.bgAudio.paused && this.musicPlaying) {
+        this.bgAudio.play().catch(() => {});
+      }
+      this._fadeBgVolume(0.18, 480);
     } else {
+      this.musicPlaying = true;
       this.playMusic();
+      this._onTrackChange?.(this.getCurrentTrack(), this.musicPlaying);
     }
-    this._onTrackChange?.(this.getCurrentTrack(), this.musicPlaying);
   }
 
   nextTrack() {
@@ -4057,9 +4085,11 @@ class SoundManager {
 
     if (track && track.url) {
       this.bgAudio = new Audio(track.url);
-      this.bgAudio.loop = false;
-      this.bgAudio.volume = 0.36;
-      this.bgAudio.addEventListener('ended', () => this.nextTrack());
+      this.bgAudio.loop = this.playlist.length <= 1;
+      this.bgAudio.volume = this._suspendedByMedia ? 0.035 : 0.18;
+      if (this.playlist.length > 1) {
+        this.bgAudio.addEventListener('ended', () => this.nextTrack());
+      }
       this.bgAudio.play().catch(() => {});
     } else {
       // Warm polyphonic Lo-Fi electric piano / music-box loop
@@ -5611,6 +5641,7 @@ function renderDeckCard(animType = 'next') {
     oldVid.pause();
     oldVid.removeAttribute('src');
     oldVid.load();
+    sound.resumeAfterMedia();
   }
 
   polaroidMedia.classList.remove('polaroid-media--circle', 'polaroid-media--developing');
