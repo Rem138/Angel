@@ -1302,12 +1302,13 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 44;
+  z-index: 1;
 }
 
 .finale-stage {
   position: absolute;
   inset: 0;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1466,25 +1467,47 @@ body {
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* Letter */
+/* Letter — Vintage Parchment & Rose-Gold Twilight */
+.finale-stage--letter {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(196, 68, 122, 0.34) 0%, rgba(44, 22, 66, 0.86) 52%, rgba(12, 8, 26, 0.96) 100%) !important;
+}
+
 .letter-paper {
+  position: relative;
   width: 100%;
-  max-width: 640px;
+  max-width: 680px;
   max-height: calc(100dvh - 110px);
   overflow-y: auto;
-  background: #fcfaf4;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.72) 0%, transparent 48%),
+    linear-gradient(155deg, #fffaf0 0%, #f9ebd4 56%, #f1dcc0 100%);
   color: var(--ink);
-  border: 4px solid #16161f;
-  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.5);
-  padding: 26px 24px;
+  border: 4px solid #3a2428;
+  outline: 2px solid rgba(212, 166, 98, 0.72);
+  outline-offset: -11px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.55),
+    0 0 46px rgba(255, 162, 194, 0.28),
+    inset 0 0 36px rgba(188, 134, 78, 0.18);
+  padding: 28px 30px 32px;
+  cursor: pointer;
+}
+
+.letter-paper__ornament {
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 6px;
+  color: #c96478;
+  margin-bottom: 6px;
 }
 
 .letter-paper__title {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   text-align: center;
   font-family: var(--font-pixel);
-  font-size: clamp(13px, 3.6vw, 18px);
-  color: var(--red);
+  font-size: clamp(14px, 3.8vw, 19px);
+  color: #b8324a;
   line-height: 1.5;
 }
 
@@ -1492,21 +1515,39 @@ body {
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0px,
-    transparent 35px,
-    #d8e2ee 35px,
-    #d8e2ee 36px
+    transparent 37px,
+    rgba(196, 158, 118, 0.28) 37px,
+    rgba(196, 158, 118, 0.28) 38px
   );
-  padding: 6px 8px 18px;
+  padding: 6px 10px 24px;
   min-height: 220px;
 }
 
 .letter-paper__text {
   margin: 0;
   font-family: var(--font-hand);
-  font-size: clamp(23px, 4.5vw, 28px);
-  line-height: 36px;
+  font-size: clamp(25px, 4.8vw, 31px);
+  line-height: 38px;
   white-space: pre-wrap;
-  color: #1c2230;
+  color: #291c22;
+}
+
+.letter-seal {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #e6536b 0%, #b3243c 62%, #7d1527 100%);
+  border: 2px solid #5e101e;
+  box-shadow: 0 4px 12px rgba(74, 14, 26, 0.45), inset 0 2px 4px rgba(255, 195, 205, 0.4);
+  display: grid;
+  place-items: center;
+  color: #ffdce3;
+  font-size: 20px;
+  transform: rotate(-10deg);
+  pointer-events: none;
 }
 
 /* Credits */

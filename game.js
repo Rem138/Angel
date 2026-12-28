@@ -2045,7 +2045,7 @@ class PixelWorld {
     }
 
     if (this.mode === 'flyover') {
-      this.flyoverProgress = Math.min(1, this.flyoverProgress + dt * 0.12);
+      this.flyoverProgress = Math.min(1, this.flyoverProgress + dt * 0.30);
       const startX = this.stops[0].x;
       const endX = this.stops[this.stops.length - 1].x;
       this.cameraX = lerp(startX, endX, this.flyoverProgress);
@@ -2070,7 +2070,7 @@ class PixelWorld {
 
       // Adaptively jog/run along the road when jumping across multiple months!
       const isLongTrip = this.walkDistanceTotal > 1.35 && absDiff > 0.35;
-      const targetSpeed = isLongTrip ? Math.min(540, 270 + this.walkDistanceTotal * 48) : 245;
+      const targetSpeed = isLongTrip ? Math.min(720, 360 + this.walkDistanceTotal * 70) : 275;
       // Smooth ease-out when approaching the destination stop
       const slowDown = absDiff < 0.32 ? Math.max(0.42, absDiff / 0.32) : 1;
       const desiredSpeed = targetSpeed * slowDown;
@@ -5007,10 +5007,10 @@ const GAME_CONFIG = {
 
  introDialogue:'С той самой прогулки…',
  finale:{
- giftYearLabel:'19.07',flyoverTitle:'Наши полгода',
- stats:{daysTogetherLabel:'месяцев вместе',daysCount:6,monthsLabel:'глав',storyLabel:'история на двоих'},
- letterTitle:'Ангелина,',letterVoice:{enabled:false},
- letterText:'Я мог бы начать с 19 июля. Но тогда пришлось бы пропустить твоё «ничего обещать не буду, но я не против прогуляться )».\n\nМне нравится, что ты тогда ничего не обещала. А теперь у меня целых полгода с тобой, и я всё ещё хочу позвать тебя гулять.\n\nЯ люблю тебя. Твой Рем ♥',
+ giftYearLabel:'19.07',flyoverTitle:'Наша история • с 19 июля',
+ stats:{daysTogetherLabel:'дней вместе',daysCount:162,monthsLabel:'глав',storyLabel:'история на двоих'},
+ letterTitle:'Ангелина, ♥',letterVoice:{enabled:false},
+ letterText:'За время, пока мы жили в разных городах, я осознал, что мне с тобой хорошо и я тебя очень люблю (может я и не говорю эту фразу 100 раз на день, но оно так и есть).\n\nДавай попробуем в новом году с чистого листа. Я очень хочу тебя видеть в роли моей любимой девушки ♥\n\nТвой Рем ♥',
  credits:[{role:'В ГЛАВНЫХ РОЛЯХ',value:'Рем ♥ Ангелина'},{role:'НАША ДАТА',value:'19 июля'},{role:'ПРОДОЛЖЕНИЕ',value:'Давай сделаем следующий кадр вместе?'}]
  }
 };
@@ -5862,9 +5862,11 @@ function handleFlyoverTick(progress) {
   if (idx !== lastFlyoverIdx) {
     lastFlyoverIdx = idx;
     const mem = allPhotos.find(m=>m.n===highlights[idx]);
-    flyoverPolaroid.innerHTML = `<img src="${mem.src}" alt="" />`;
-    flyoverPolaroid.hidden = false;
-    flyoverPolaroid.style.transform = `rotate(${idx % 2 === 0 ? -4 : 4}deg)`;
+    if (mem) {
+      flyoverPolaroid.innerHTML = `<img src="${mem.src}" alt="" />`;
+      flyoverPolaroid.hidden = false;
+      flyoverPolaroid.style.transform = `rotate(${idx % 2 === 0 ? -4 : 4}deg)`;
+    }
   }
 }
 
@@ -5951,10 +5953,20 @@ function startLetterStage() {
   let pos = 0;
   clearInterval(letterTypingTimer);
   letterTypingTimer = setInterval(() => {
-    pos += 2;
+    pos += 3;
     textEl.textContent = fullText.slice(0, pos);
     if (pos >= fullText.length) clearInterval(letterTypingTimer);
-  }, 30);
+  }, 24);
+  const paper = document.getElementById('letter-paper');
+  if (paper) {
+    paper.onclick = () => {
+      if (pos < fullText.length) {
+        clearInterval(letterTypingTimer);
+        pos = fullText.length;
+        textEl.textContent = fullText;
+      }
+    };
+  }
 }
 
 document.getElementById('btn-letter-next').addEventListener('click', () => {
