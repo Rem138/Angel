@@ -5068,6 +5068,11 @@ const story=[
 [39,''],
 [7,''],
 [14,''],
+[48,'Поймала меня на кухне ♥'],
+[49,'Самые живые кадры — всегда в зеркале'],
+[50,'Настроение: быть собой рядом с тобой )'],
+[51,'Цветы для моей Ангелины ♥'],
+[52,'Моя любимая наша фотография ♥'],
 [1,'И всё началось с одной прогулки )','Октябрь']
 ]]
 const groups=story.map(list=>list.map(row=>row[0]))
@@ -5136,6 +5141,11 @@ notes[40]='Если бы можно было сохранить один цве�
 notes[47]='Сколько всего я ещё о тебе не знал, когда снимали это видео.'
 notes[1]='Можно ещё один круг? Только ты и я.'
 notes[12]='Моя половина этого снимка явно не была готова к съёмке.'
+notes[48]='Люблю эти спокойные моменты, когда мы просто сидим рядом на кухне.'
+notes[49]='Обожаю, как мы выглядим в зеркале, даже когда совсем не позируем.'
+notes[50]='С тобой можно дурачиться сколько угодно и не стесняться вообще ничего.'
+notes[51]='Хочу дарить тебе цветы просто так — без повода и как можно чаще ♥'
+notes[52]='Моя самая любимая наша фотка. Тут мы такие настоящие — и твоя сумочка у меня в руках )'
 const reasons='Твой смех|Твои глаза|Как ты обнимаешь|Твои смешные лица|Твой голос|Твоя нежность|Как с тобой легко молчать|Твои маленькие привычки|Твою улыбку|Как ты умеешь удивлять|Наши разговоры обо всём|Твой взгляд на меня|Твою заботу|Как мы смеёмся вдвоём|Твою искренность|Как ты говоришь моё имя|Наши глупости|Твоё тепло|Как с тобой уютно|Твою доброту|Наши прогулки без спешки|Твои сообщения|Как ты умеешь слушать|Твои приколы|Как я могу быть собой рядом с тобой|Тебя целиком, Ангелина'.split('|')
 
 
@@ -6373,7 +6383,7 @@ function isLiked(item){return likedMemories.has(item.n)}
 document.querySelector('#extra').onclick=()=>album()
 function album(liked=false){
  pop();const grid=el('div');grid.className='grid'
- popup.append(el('button','Все 48',()=>album()),el('button','♥ '+likedMemories.size,()=>album(true)),grid,el('button','✦ Звёзды',()=>stars()),el('button','Пазл',()=>puzzle()),el('button','На карту',shut))
+ popup.append(el('button','Все '+allMemories.length,()=>album()),el('button','♥ '+likedMemories.size,()=>album(true)),grid,el('button','✦ Звёзды',()=>stars()),el('button','Пазл',()=>puzzle()),el('button','На карту',shut))
  for(const item of allMemories.filter(m=>!liked||isLiked(m))){
  const b=el('button','',()=>{shut();const j=Number(item.chapterId.slice(1));openMonthDeck(j);deckCursor=groups[j].indexOf(item.n);renderDeckCard()})
  b.className='';const img=el('img');img.src=file('media/'+item.n+'.jpg');b.append(img);grid.append(b)}
