@@ -2352,9 +2352,9 @@ class PixelWorld {
       ctx.font = '700 32px "Caveat", cursive';
       ctx.textAlign = 'center';
       ctx.fillStyle = 'rgba(0,0,0,0.45)';
-      ctx.fillText('19 июля ♥', w / 2 + 1.5, floatY + 1.5);
+      ctx.fillText('18 июля ♥', w / 2 + 1.5, floatY + 1.5);
       ctx.fillStyle = '#fff0f5';
-      ctx.fillText('19 июля ♥', w / 2, floatY);
+      ctx.fillText('18 июля ♥', w / 2, floatY);
       ctx.restore();
     }
 
@@ -4982,10 +4982,10 @@ const GAME_CONFIG = {
 
 
  giftTag:{to:'Для Ангелины ♥',from:'от Рема'},
- year:2026,titleSubtitle:'ПОЛГОДА ВМЕСТЕ • С 19 ИЮЛЯ',unlockDateISO:'1970-01-01',
- playlist:[{title:'19 июля',url:file('theme.mp3')}],
- secretCoupon:{badge:'СЕКРЕТНЫЙ КУПОН',title:'ТЫ НАШЛА СЮРПРИЗ!',headline:'Свидание на твой выбор ♥',body:'Ты выбираешь, куда мы пойдём, а я всё устрою.',code:'РЕМ ♥ АНГЕЛИНА • 19.07'},
- capsule:{title:'Открыть 19 июля',subtitle:'Что ты хочешь сделать вместе до нашей годовщины?',suggestions:['Встретить рассвет вдвоём','Повторить первое свидание','Уехать на выходные']},
+ year:2026,titleSubtitle:'С 18 ИЮЛЯ • ВМЕСТЕ',unlockDateISO:'1970-01-01',
+ playlist:[{title:'18 июля',url:file('theme.mp3')}],
+ secretCoupon:{badge:'СЕКРЕТНЫЙ КУПОН',title:'ТЫ НАШЛА СЮРПРИЗ!',headline:'Свидание на твой выбор ♥',body:'Ты выбираешь, куда мы пойдём, а я всё устрою.',code:'РЕМ ♥ АНГЕЛИНА • 18.07'},
+ capsule:{title:'Открыть 18 июля',subtitle:'Что ты хочешь сделать вместе до нашей годовщины?',suggestions:['Встретить рассвет вдвоём','Повторить первое свидание','Уехать на выходные']},
   easterEggs: {
     cat: [
       'Мурр~ вы самая красивая пара 🖤',
@@ -5007,11 +5007,11 @@ const GAME_CONFIG = {
 
  introDialogue:'С той самой прогулки…',
  finale:{
- giftYearLabel:'19.07',flyoverTitle:'Наша история • с 19 июля',
- stats:{daysTogetherLabel:'дней вместе',daysCount:162,monthsLabel:'глав',storyLabel:'история на двоих'},
+ giftYearLabel:'18.07',flyoverTitle:'Наша история • с 18 июля',
+ stats:{daysTogetherLabel:'дней вместе',daysCount:165,monthsLabel:'глав',storyLabel:'история на двоих'},
  letterTitle:'Ангелина, ♥',letterVoice:{enabled:false},
  letterText:'За время, пока мы жили в разных городах, я осознал, что мне с тобой хорошо и я тебя очень люблю (может я и не говорю эту фразу 100 раз на день, но оно так и есть).\n\nДавай попробуем в новом году с чистого листа. Я очень хочу тебя видеть в роли моей любимой девушки ♥\n\nТвой Рем ♥',
- credits:[{role:'В ГЛАВНЫХ РОЛЯХ',value:'Рем ♥ Ангелина'},{role:'НАША ДАТА',value:'19 июля'},{role:'ПРОДОЛЖЕНИЕ',value:'Давай сделаем следующий кадр вместе?'}]
+ credits:[{role:'В ГЛАВНЫХ РОЛЯХ',value:'Рем ♥ Ангелина'},{role:'НАЧАЛО ОБЩЕНИЯ',value:'12 июля'},{role:'НАША ДАТА',value:'18 июля'},{role:'ПРОДОЛЖЕНИЕ',value:'Давай сделаем следующий кадр вместе?'}]
  }
 };
 const story=[
@@ -5077,7 +5077,7 @@ const story=[
 ]]
 const groups=story.map(list=>list.map(row=>row[0]))
 const CHAPTERS=story.map((rows,i)=>({
- id:'g'+i,name:'ГЛАВА '+(i+1),shortName:'0'+(i+1),signLabel:['12 → 19.07','Июль','7 и 15.08','24.08','♥','Москва'][i],
+ id:'g'+i,name:'ГЛАВА '+(i+1),shortName:'0'+(i+1),signLabel:['12 → 18.07','Июль','7 и 15.08','24.08','♥','Москва'][i],
  dialogue:['Узнаёшь эту скобку?','Что готовим?','Я тебя люблю ♥','Загадай желание!','Ещё один кадр?','Я так ждал тебя!'][i],
  season:['summer','summer','summer-late','summer-late','autumn','autumn-late'][i],title:'',note:'',hasKissScene:false,
  items:rows.map(([n,caption,tag])=>{const v=[1,2,3,4,47].includes(n);return {n,type:v?'video':'image',src:file('media/'+n+(v?'.mp4':'.jpg')),caption,tag}})
@@ -5200,7 +5200,7 @@ const tName1 = document.getElementById('title-name-1');
 const tName2 = document.getElementById('title-name-2');
 if (tName1) tName1.textContent = GAME_CONFIG.couple.partner1.name.toUpperCase();
 if (tName2) tName2.textContent = GAME_CONFIG.couple.partner2.name.toUpperCase();
-const TOGETHER_START_MS = new Date('2026-07-19T00:00:00+03:00').getTime();
+const TOGETHER_START_MS = new Date('2026-07-18T00:00:00+03:00').getTime();
 function ruPlural(n, one, few, many) {
   const m10 = n % 10, m100 = n % 100;
   if (m10 === 1 && m100 !== 11) return one;
@@ -5226,7 +5226,7 @@ let togetherTimerInterval = null;
 
 document.getElementById('title-subtitle').textContent = (() => {
   const t = getTogetherElapsed();
-  return `С 19 ИЮЛЯ • ${t.days} ${ruPlural(t.days, 'ДЕНЬ', 'ДНЯ', 'ДНЕЙ')} ВМЕСТЕ`;
+  return `С 18 ИЮЛЯ • ${t.days} ${ruPlural(t.days, 'ДЕНЬ', 'ДНЯ', 'ДНЕЙ')} ВМЕСТЕ`;
 })();
 document.getElementById('hud-couple-label').textContent = `${GAME_CONFIG.couple.partner1.name} • ${GAME_CONFIG.couple.partner2.name}`;
 document.getElementById('title-meta').textContent = `загружено ${allMemories.length} воспоминаний • ${CHAPTERS.length} глав`;
@@ -6421,7 +6421,7 @@ function messageScene(end){
 }
 function anniversary(){
  pop();popup.className='phone anniversary';sound.playHeartPop()
- popup.append(el('div','ПЯТЬ ДНЕЙ СПУСТЯ'),el('strong','19 июля'),el('p','В этот день мы стали парой. С тех пор каждое 19-е для меня маленький праздник.'),el('button','Теперь мы ♥',kissScene))
+ popup.append(el('div','ШЕСТЬ ДНЕЙ СПУСТЯ'),el('strong','18 июля'),el('p','12 июля мы начали общаться, а 18-го стали парой. С тех пор каждое 18-е для меня маленький праздник.'),el('button','Теперь мы ♥',kissScene))
 }
 function birthday(){
  pop();popup.className='phone bday'
